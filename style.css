@@ -1,0 +1,526 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap');
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Montserrat', sans-serif;
+    background-color: #f0f4f1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.hidden { display: none !important; }
+
+/* ENTRADA ESTILO ENCANTO DEL PANTANO */
+.pantalla-inicial {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #12372A;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    cursor: pointer;
+    transition: opacity 5s ease-in-out;
+    opacity: 1;
+}
+
+.pantalla-inicial.desvanecer-magico {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.bloque-interaccion {
+    text-align: center;
+}
+
+.texto-pulsar {
+    color: #d4af37;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: palpitar 2s infinite ease-in-out;
+}
+
+@keyframes palpitar {
+    0% { opacity: 0.4; }
+    50% { opacity: 1; }
+    100% { opacity: 0.4; }
+}
+
+.envolvente-principal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 412px;
+    padding: 0 10px;
+}
+
+.escenario-3d {
+    width: 100%;
+    aspect-ratio: 21 / 29.7; 
+    perspective: 3000px;
+}
+
+.tarjeta-giro {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 2.5s cubic-bezier(0.34, 1.56, 0.64, 1); 
+}
+
+.tarjeta-giro.volteada-horizontal {
+    transform: rotateY(-180deg);
+}
+
+.cara-celular {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 12px;
+    box-shadow: 0 12px 40px rgba(18, 55, 42, 0.15);
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.frontal-celular {
+    background-color: #ffffff;
+    z-index: 2;
+    transform: rotateY(0deg);
+    padding: 0;
+}
+
+.imagen-especial-portada {
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+/* CARA TRASERA CON EL NUEVO COLOR VERDE MENTA PASTEL */
+.posterior-celular {
+    background-color: #e1ebd4; 
+    transform: rotateY(180deg);
+    justify-content: space-between;
+}
+
+.area-botones-externos {
+    width: 100%;
+    padding: 15px 0 0 0;
+    display: flex;
+    justify-content: center;
+}
+
+.boton-externo-style {
+    background-color: #12372A;
+    border: 2px solid #d4af37;
+    color: #d4af37;
+    padding: 14px 28px;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    width: 100%;
+    border-radius: 6px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: background-color 0.3s;
+}
+
+.boton-externo-style:active {
+    background-color: #1f4d3e;
+}
+
+/* ==========================================================================
+   ESTRUCTURA DE LOS DOS CUADROS SIMÉTRICOS E IDENTICOS
+   ========================================================================== */
+
+/* Cuadro Superior Nuevo (Mismas dimensiones exactas que el inferior) */
+.cuadro-superior-unificado {
+    width: 100%;
+    height: 44%; /* Ajustado proporcionalmente para balancear las dos zonas */
+    background-color: #ffffff;
+    border: 1px solid #e1e8e3;
+    border-radius: 8px;
+    padding: 16px 12px;
+    box-shadow: 0 4px 12px rgba(18, 55, 42, 0.04);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+}
+
+/* Cuadro Inferior del Menú de Recuerdos */
+.cuadro-menu-inferior {
+    width: 100%;
+    height: 52%;
+    background-color: #ffffff;
+    border: 1px solid #e1e8e3;
+    border-radius: 8px;
+    position: relative;
+    padding: 12px;
+    box-shadow: 0 4px 12px rgba(18, 55, 42, 0.04);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ==========================================================================
+   DIVISIONES INTERNAS DEL CUADRO SUPERIOR
+   ========================================================================== */
+.bloque-superior-izq {
+    width: 46%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+    text-align: center;
+}
+
+.titulo-confirmar {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #12372A;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+/* Línea Divisoria Creativa y Elegante */
+.linea-divisoria-creativa {
+    width: 1px;
+    height: 80%;
+    background: linear-gradient(to bottom, rgba(18,55,42,0.1), #12372A 50%, rgba(18,55,42,0.1));
+    position: relative;
+}
+
+/* Pequeño rombo destello en medio de la línea */
+.linea-divisoria-creativa::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+    width: 6px;
+    height: 6px;
+    background-color: #d4af37;
+    box-shadow: 0 0 4px #d4af37;
+}
+
+.bloque-superior-der {
+    width: 46%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+    text-align: center;
+}
+
+/* Ambos Iconos idénticos de tamaño en Verde Tiana */
+.icono-wsp-svg, .icono-mapa-svg {
+    width: 38px;
+    height: 38px;
+    color: #12372A;
+    margin-bottom: 4px;
+    filter: drop-shadow(0 2px 4px rgba(18,55,42,0.1));
+}
+
+.titulo-ubicacion {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #12372A;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+/* Ambos Botones Clones Exactos en Fondo Verde y Texto Dorado */
+.link-wsp-boton, .link-mapa-boton {
+    background-color: #12372A;
+    border: 1px solid #d4af37;
+    color: #d4af37;
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    transition: background-color 0.2s, transform 0.2s;
+    display: inline-block;
+    width: 100%;
+    max-width: 110px;
+    text-align: center;
+}
+
+.link-wsp-boton:active, .link-mapa-boton:active {
+    background-color: #1f4d3e;
+    transform: scale(0.96);
+}
+
+/* ==========================================================================
+   TRANSICIÓN ULTRA MÁGICA DE TIANA (3 SEGUNDOS DE EFECTO MULTICAPA)
+   ========================================================================== */
+.portada-bloque {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    transition: opacity 0.6s ease-in-out;
+}
+
+.portada-bloque.desvanecer-magico {
+    animation: pulsoMagico 3.0s forwards cubic-bezier(0.25, 1, 0.5, 1);
+    pointer-events: none;
+}
+
+.portada-bloque.desvanecer-magico::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+    pointer-events: none;
+    background: linear-gradient(135deg, 
+        rgba(212,175,55,0) 20%, 
+        rgba(212,175,55,0.8) 40%, 
+        rgba(255,255,255,1) 50%, 
+        rgba(173,188,159,0.8) 60%, 
+        rgba(18,55,42,0) 80%
+    );
+    background-size: 300% 300%;
+    mix-blend-mode: screen; 
+    animation: destelloCascada 3.0s forwards cubic-bezier(0.42, 0, 0.58, 1);
+}
+
+.portada-bloque.desvanecer-magico::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+    pointer-events: none;
+    background-image: 
+        radial-gradient(circle, #ffffff 10%, transparent 11%),
+        radial-gradient(circle, #d4af37 15%, transparent 16%);
+    background-size: 20px 20px, 30px 30px;
+    background-position: 0 0, 15px 15px;
+    opacity: 0;
+    animation: estrellasParpadeo 3.0s forwards ease-in-out;
+}
+
+@keyframes pulsoMagico {
+    0% { transform: scale(1); filter: brightness(1); }
+    10% { transform: scale(0.97); filter: brightness(1.2); box-shadow: 0 0 20px rgba(212, 175, 55, 0.6); }
+    30% { transform: scale(1.03); filter: brightness(1.5); box-shadow: 0 0 40px rgba(173, 188, 159, 0.9); }
+    85% { opacity: 1; transform: scale(1.05); }
+    100% { opacity: 0; transform: scale(0.95); }
+}
+
+@keyframes destelloCascada {
+    0% { background-position: 0% 0%; opacity: 0; }
+    10% { opacity: 1; }
+    40% { background-position: 100% 100%; }
+    50% { background-position: 0% 100%; }
+    80% { background-position: 100% 0%; opacity: 1; }
+    100% { background-position: 100% 0%; opacity: 0; }
+}
+
+@keyframes estrellasParpadeo {
+    0% { opacity: 0; }
+    15% { opacity: 0.7; transform: translateY(-5px); }
+    50% { opacity: 0.3; transform: translateY(-15px); }
+    80% { opacity: 0.8; transform: translateY(-25px); }
+    100% { opacity: 0; transform: translateY(-35px); }
+}
+
+/* ========================================================================== */
+
+.boton-real {
+    background-color: #12372A;
+    border: 2px solid #d4af37;
+    color: #d4af37;
+    padding: 10px 20px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 4px;
+    width: 100%;
+}
+
+.video-portada-interna {
+    width: 100%;
+    height: 78%;
+    object-fit: cover;
+    border-radius: 6px;
+    background-color: #000000;
+}
+
+.libro-escenario {
+    width: 100%;
+    height: 100%;
+    perspective: 2000px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    animation: reveladoSuave 1.5s forwards cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@keyframes reveladoSuave {
+    0% { opacity: 0; transform: scale(1.04); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+.texto-bienvenida-izq {
+    position: absolute;
+    top: 0.5%;
+    left: 2%;
+    width: 46%;
+    height: 99%;
+    background-color: #fdfdfd;
+    border: 1px solid #d2ded5;
+    border-radius: 6px 0 0 6px;
+    padding: 12px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: inset -3px 0 10px rgba(0,0,0,0.02);
+    overflow: hidden;
+}
+
+.texto-bienvenida-izq h3 {
+    font-size: 11px;
+    margin: 0 0 6px 0;
+    color: #12372A;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.texto-bienvenida-izq p {
+    font-size: 9px;
+    margin: 0;
+    color: #4a5c50;
+    line-height: 1.3;
+}
+
+.libro {
+    position: relative;
+    width: 50%;
+    height: 99%; 
+    transform-style: preserve-3d;
+    left: 25%;
+}
+
+.hoja {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transform-origin: left center;
+    transition: transform 1.4s cubic-bezier(0.645, 0.045, 0.355, 1);
+    will-change: transform;
+}
+
+.cara {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #ffffff;
+    backface-visibility: hidden;
+    border: 1px solid #d2ded5;
+}
+
+.cara.frontal {
+    z-index: 2;
+    transform: rotateY(0deg);
+    border-radius: 0 6px 6px 0;
+}
+
+.cara.posterior {
+    transform: rotateY(180deg);
+    border-radius: 6px 0 0 6px;
+    border-right: 2px solid #d4af37; 
+}
+
+.contenido-vacio {
+    width: 100%;
+    height: 100%;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+/* MODIFICADO: Ahora usa -1px para hundir las hojas volteadas en el eje Z */
+.hoja.volteada {
+    transform: rotateY(-180deg) translateZ(-1px);
+}
+
+.controles-libro {
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0 5px;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.flecha-nav {
+    background-color: #12372A;
+    border: 1px solid #d4af37;
+    color: #ffffff;
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: auto;
+    -webkit-tap-highlight-color: transparent;
+    box-shadow: 0 2px 8px rgba(18, 55, 42, 0.3);
+    transition: transform 0.2s ease;
+}
+
+.flecha-nav:active {
+    transform: scale(0.9);
+}

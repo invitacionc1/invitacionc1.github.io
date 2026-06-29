@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación Especial - Mis Quince</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="pantalla-interaccion" class="pantalla-inicial">
+        <div class="bloque-interaccion">
+            <p class="texto-pulsar">Toca para abrir la invitación</p>
+        </div>
+    </div>
+
+    <audio id="musica-fondo" src="MaBelleEvangeline.mp3" type="audio/mpeg" loop></audio>
+
+    <audio id="audio-transicion" src="Transicion2.mp3" type="audio/mpeg"></audio>
+
+    <div id="contenedor-general" class="envolvente-principal hidden">
+        <div class="escenario-3d">
+            <div id="tarjeta-celular" class="tarjeta-giro">
+
+                <div class="cara-celular frontal-celular">
+                    <div class="imagen-especial-portada" style="background-image: url('celeste.jpg');"></div>
+                </div>
+
+                <div class="cara-celular posterior-celular">
+                    
+                    <div class="cuadro-superior-unificado">
+                        <div class="bloque-superior-izq">
+                            <svg class="icono-wsp-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12.004 2C6.48 2 2 6.48 2 12C2 13.91 2.54 15.7 3.47 17.23L2 22.5L7.43 21.09C8.91 21.9 10.4 22.31 12 22.31C17.52 22.31 22 17.83 22 12.31C22 6.48 17.52 2 12.004 2ZM16.94 15.65C16.73 16.24 15.78 16.73 15.22 16.85C14.72 16.96 14.07 17.05 11.9 16.15C9.12 15 7.33 12.16 7.19 11.97C7.06 11.78 6.07 10.46 6.07 9.1C6.07 7.74 6.77 7.08 7.05 6.79C7.27 6.57 7.62 6.46 7.97 6.46C8.08 6.46 8.19 6.47 8.28 6.47C8.55 6.48 8.69 6.5 8.87 6.92C9.09 7.45 9.63 8.77 9.7 8.91C9.77 9.05 9.83 9.24 9.74 9.43C9.65 9.62 9.57 9.71 9.43 9.88C9.3 10.05 9.15 10.21 9.02 10.37C8.88 10.53 8.73 10.7 8.9 11C9.07 11.3 9.66 12.27 10.53 13.04C11.65 14.04 12.57 14.36 12.9 14.5C13.2 14.64 13.38 14.61 13.56 14.41C13.78 14.16 14.5 13.32 14.78 12.94C14.99 12.66 15.22 12.7 15.5 12.8C15.79 12.91 17.3 13.66 17.61 13.81C17.92 13.96 18.12 14.04 18.2 14.17C18.27 14.31 18.27 15.05 16.94 15.65Z" fill="currentColor"/>
+                            </svg>
+                            <span class="titulo-confirmar">Asistencia</span>
+                            <a href="https://wa.me/50231371648?text=Hola%2C%20paso%20a%20confirmar%20mi%20asistencia%20para%20acompa%C3%B1arlos%20en%20esta%20noche%20tan%20especial.%20Ah%C3%AD%20nos%20vemos." target="_blank" class="link-wsp-boton">Confirmar</a>
+                        </div>
+
+                        <div class="linea-divisoria-creativa"></div>
+
+                        <div class="bloque-superior-der">
+                            <svg class="icono-mapa-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2ZM12 11.5C10.62 11.5 9.5 10.38 9.5 9C9.5 7.62 10.62 6.5 12 6.5C13.38 6.5 14.5 7.62 14.5 9C14.5 10.38 13.38 11.5 12 11.5Z" fill="currentColor"/>
+                            </svg>
+                            <span class="titulo-ubicacion">Ubicación</span>
+                            <a href="https://maps.app.goo.gl/7pDNJRAAvRRJe1E47?g_st=aw" target="_blank" class="link-mapa-boton">Ver Mapa</a>
+                        </div>
+                    </div>
+
+                    <div class="cuadro-menu-inferior">
+                        <div id="portada-menu" class="portada-bloque">
+                            <video class="video-portada-interna" autoplay loop muted playsinline>
+                                <source src="intro.mp4" type="video/mp4">
+                            </video>
+                            <button id="btn-abrir-libro" class="boton-real">Abrir menú de recuerdos</button>
+                        </div>
+
+                        <div id="escenario-libro" class="libro-escenario hidden">
+                            <div class="texto-bienvenida-izq">
+                                <h3>Nuestra Historia</h3>
+                                <p>"Parece que fue ayer cuando te sostuve en mis brazos por primera vez. Hoy, al verte crecer y cumplir tus 15 tan llena de luz, doy gracias por la suerte de ser tu guía. Que nunca te falte la sonrisa ni la magia que traes a nuestras vidas."</p>
+                            </div>
+
+                            <div id="libro" class="libro">
+                                <div class="hoja" id="hoja1" style="z-index: 7;">
+                                    <div class="cara frontal"><div class="contenido-vacio" style="background-image: url('menu1.jpg');"></div></div>
+                                    <div class="cara posterior"><div class="contenido-vacio" style="background-image: url('menu2.jpg');"></div></div>
+                                </div>
+                                <div class="hoja" id="hoja2" style="z-index: 6;">
+                                    <div class="cara frontal"><div class="contenido-vacio" style="background-image: url('menu3.jpg');"></div></div>
+                                    <div class="cara posterior"><div class="contenido-vacio" style="background-image: url('menu4.jpg');"></div></div>
+                                </div>
+                                <div class="hoja" id="hoja3" style="z-index: 5;">
+                                    <div class="cara frontal"><div class="contenido-vacio" style="background-image: url('menu5.jpg');"></div></div>
+                                    <div class="cara posterior"><div class="contenido-vacio" style="background-image: url('menu6.jpg');"></div></div>
+                                </div>
+                                <div class="hoja" id="hoja4" style="z-index: 4;">
+                                    <div class="cara frontal"><div class="contenido-vacio" style="background-image: url('menu7.jpg');"></div></div>
+                                    <div class="cara posterior"><div class="contenido-vacio" style="background-image: url('menu8.jpg');"></div></div>
+                                </div>
+                                <div class="hoja" id="hoja5" style="z-index: 3;">
+                                    <div class="cara frontal"><div class="contenido-vacio" style="background-image: url('menu9.jpg');"></div></div>
+                                    <div class="cara posterior"><div class="contenido-vacio" style="background-image: url('menu10.jpg');"></div></div>
+                                </div>
+                                <div class="hoja" id="hoja6" style="z-index: 2;">
+                                    <div class="cara frontal"><div class="contenido-vacio" style="background-image: url('menu11.jpg');"></div></div>
+                                    <div class="cara posterior"><div class="contenido-vacio" style="background-image: url('menu12.jpg');"></div></div>
+                                </div>
+                                <div class="hoja" id="hoja7" style="z-index: 1;">
+                                    <div class="cara frontal"><div class="contenido-vacio" style="background-image: url('menu13.jpg');"></div></div>
+                                    <div class="cara posterior"><div class="contenido-vacio" style="background-image: url('menu14.jpg');"></div></div>
+                                </div>
+                            </div>
+
+                            <div id="controles" class="controles-libro">
+                                <button id="btn-anterior" class="flecha-nav">❮</button>
+                                <button id="btn-siguiente" class="flecha-nav">❯</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="area-botones-externos">
+            <button id="btn-entrar-invitacion" class="boton-externo-style">Siguiente ❯</button>
+            <button id="btn-regresar-portada" class="boton-externo-style hidden">❮ Regresar</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
